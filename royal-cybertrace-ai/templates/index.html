@@ -100,6 +100,13 @@
     <button class="btn" id="ctBtn" onclick="runCT()">Search certificate records ↗</button><div class="result" id="ctResult"></div>
     <div class="notice">Certificate records can reveal historical subdomains and hosting clues. They do not prove ownership, criminality or access to a server.</div>
    </div>
+   <div class="card"><div class="cardhead"><div><h3>Brand impersonation triage</h3><div class="sub">Compare a supplied brand name with a suspicious public domain for explainable lookalike patterns. No scan or external submission is made.</div></div><span class="pill">LOCAL REVIEW</span></div>
+    <div class="field"><label>Brand or organisation name</label><input id="brandCheckName" placeholder="e.g. PayPal"></div>
+    <div class="field"><label>Suspicious domain</label><input id="brandCheckDomain" placeholder="e.g. paypal-support.example"></div>
+    <button class="btn" id="brandCheckBtn" onclick="runBrandCheck()">Review domain similarity</button>
+    <div class="result" id="brandCheckResult"></div>
+    <div class="notice">A similarity signal is not a fraud finding. Confirm the official domain independently and preserve the original URL, messages and payment receipts.</div>
+   </div>
    <div class="card"><div class="cardhead"><div><h3>Web & API security posture</h3><div class="sub">Review public HTTP security headers and visible cookie protections. No login, crawling, payloads or exploitation.</div></div><span class="pill">PASSIVE REVIEW</span></div>
     <div class="field"><label>Public website domain</label><input id="postureUrl" placeholder="https://example.org"></div>
     <button class="btn" id="postureBtn" onclick="runWebPosture()">Assess public security posture ↗</button>
@@ -267,6 +274,19 @@ async function runIPIntel(){
   db.scans.push({kind:"public-ip-intelligence",...d});recordEvent("Public IP intelligence lookup","Checked "+d.ip+" using public RDAP and reverse DNS");save();toast("Public IP intelligence lookup completed.");
  }catch(e){out.innerHTML='<span class="danger">'+esc(e.message)+'</span>'}
  finally{btn.disabled=false;btn.textContent="Investigate public IP ↗"}
+}
+async function runBrandCheck(){
+ const brand=document.getElementById("brandCheckName").value.trim(),domain=document.getElementById("brandCheckDomain").value.trim(),btn=document.getElementById("brandCheckBtn"),out=document.getElementById("brandCheckResult");
+ if(!brand||!domain){out.classList.add("show");out.textContent="Enter both a brand name and a domain.";return;}
+ btn.disabled=true;btn.textContent="Reviewing domain text…";out.classList.add("show");out.textContent="Comparing domain labels locally…";
+ try{
+  const r=await fetch("/api/brand-lookalike",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand,domain})});
+  const d=await r.json();if(!r.ok)throw Error(d.error||"Review failed");
+  const rows=(d.signals||[]).map(x=>'<div class="item"><b>'+esc(x.title)+'</b><small>'+esc(x.detail)+'</small></div>').join("");
+  out.innerHTML='<div class="cardhead"><b>Brand similarity review</b><span class="pill">'+esc(d.assessment)+'</span></div><div class="kv"><span>Brand entered</span><span>'+esc(d.brand_provided)+'</span><span>Submitted domain</span><span>'+esc(d.submitted_domain)+'</span><span>Main domain label</span><span>'+esc(d.main_domain_label)+'</span><span>Review signals</span><span>'+esc(d.signal_count)+'</span><span>Checked</span><span>'+esc(d.checked_at)+'</span></div><h4>Observed text patterns</h4><div class="list">'+rows+'</div><div class="notice">'+esc(d.limitation)+'</div>';
+  recordEvent("Brand impersonation triage",d.submitted_domain+" · "+d.signal_count+" text signal(s)");save();toast("Brand similarity review completed.");
+ }catch(e){out.innerHTML='<span class="danger">'+esc(e.message)+'</span>'}
+ finally{btn.disabled=false;btn.textContent="Review domain similarity"}
 }
 async function runCT(){let btn=document.getElementById("ctBtn"),out=document.getElementById("ctResult");btn.disabled=true;btn.textContent="Searching public certificate logs…";out.classList.add("show");out.textContent="Querying public Certificate Transparency records…";try{let r=await fetch("/api/cert-transparency",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:document.getElementById("ctDomain").value})});let d=await r.json();if(!r.ok)throw Error(d.error||"Lookup failed");let rows=d.certificates||[];out.innerHTML='<div class="cardhead"><b>'+rows.length+' certificate records shown</b><span class="pill">PUBLIC DATA</span></div><div class="sub">Domain: '+esc(d.domain)+' · Total returned: '+esc(d.total_records)+'</div>'+(rows.length?'<div style="overflow:auto;margin-top:10px"><table class="table"><thead><tr><th>Names</th><th>Issuer</th><th>Valid from</th><th>Valid until</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.names||"—")+'</td><td>'+esc(x.issuer||"—")+'</td><td>'+esc(x.valid_from||"—")+'</td><td>'+esc(x.valid_until||"—")+'</td></tr>').join("")+'</tbody></table></div>':'<p class="sub">No certificate records were returned.</p>')+'<div class="notice">'+esc(d.limitation)+'</div>';window.lastCT=d;recordEvent("Certificate transparency lookup","Queried public certificate logs for "+d.domain);save();toast("Certificate transparency search completed.");}catch(e){out.innerHTML='<span class="danger">'+esc(e.message)+'</span>'}finally{btn.disabled=false;btn.textContent="Search certificate records ↗"}}
 function downloadScan(){if(window.lastScan)download("cybertrace-domain-lookup.json",window.lastScan)}
