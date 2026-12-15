@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify, render_template
 from urllib.parse import urlparse
 import socket, ssl, ipaddress, re, requests
 from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
@@ -46,7 +47,7 @@ def doh_records(host, record_type):
         ("https://dns.google/resolve", UA)
     ]:
         try:
-            r = requests.get(endpoint, params={"name": host, "type": record_type}, headers=headers, timeout=6)
+            r = requests.get(endpoint, params={"name": host, "type": record_type}, headers=headers, timeout=4)
             r.raise_for_status()
             data = r.json()
             status = data.get("Status")
@@ -128,9 +129,9 @@ def inspect_domain():
     try:
         host = normalize_domain(payload.get("url"))
         # Collect records independently: a missing MX/TXT/etc. record is normal for many domains.
-        dns = {}
-        for record_type in DNS_TYPES:
-            dns[record_type] = doh_records(host, record_type)
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            dns_futures = {record_type: pool.submit(doh_records, host, record_type) for record_type in DNS_TYPES}
+            dns = {record_type: future.result() for record_type, future in dns_futures.items()}
         addresses = sorted({a.get("data", "").strip('"') for typ in ("A", "AAAA") for a in dns[typ]["answers"] if a.get("data")})
         # Cross-check with the operating system resolver, but do not fail the whole report if it differs.
         try:
@@ -157,21 +158,17 @@ def inspect_domain():
                 "notice": "This is not proof the domain is unregistered. Some registries limit or delay public RDAP responses."}
         tls = inspect_tls(host, addresses)
         # Public IP registration/ASN ownership records, not the identity of a person operating the site.
-        ip_networks = []
-        for ip in addresses[:8]:
+        def lookup_ip_network(ip):
             try:
-                r = requests.get("https://rdap.org/ip/" + ip, headers={"Accept": "application/rdap+json", **UA}, timeout=7)
+                r = requests.get('https://rdap.org/ip/' + ip, headers={'Accept': 'application/rdap+json', **UA}, timeout=5)
                 if r.ok:
                     obj = r.json()
-                    ip_networks.append({"ip": ip, "name": obj.get("name"), "handle": obj.get("handle"),
-                        "start_address": obj.get("startAddress"), "end_address": obj.get("endAddress"),
-                        "country": obj.get("country"), "type": obj.get("type"),
-                        "entities": [{"handle": e.get("handle"), "roles": e.get("roles")} for e in obj.get("entities", [])[:10]],
-                        "source": "Public IP RDAP"})
-                else:
-                    ip_networks.append({"ip": ip, "status": "network RDAP unavailable"})
+                    return {'ip': ip, 'name': obj.get('name'), 'handle': obj.get('handle'), 'start_address': obj.get('startAddress'), 'end_address': obj.get('endAddress'), 'country': obj.get('country'), 'type': obj.get('type'), 'entities': [{'handle': e.get('handle'), 'roles': e.get('roles')} for e in obj.get('entities', [])[:10]], 'source': 'Public IP RDAP'}
+                return {'ip': ip, 'status': 'network RDAP unavailable'}
             except Exception:
-                ip_networks.append({"ip": ip, "status": "network RDAP lookup failed"})
+                return {'ip': ip, 'status': 'network RDAP lookup failed'}
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            ip_networks = list(pool.map(lookup_ip_network, addresses[:5]))
         result = {"domain": host, "checked_at": datetime.now(timezone.utc).isoformat(),
             "dns": {"addresses": addresses, "status": "resolved" if addresses else "no address records"},
             "dns_records": dns, "registration": registration, "tls": tls, "ip_networks": ip_networks,
