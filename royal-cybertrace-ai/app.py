@@ -327,6 +327,34 @@ def brand_lookalike():
         app.logger.exception("Brand lookalike assessment failed")
         return jsonify(error="The brand lookalike review could not be completed."), 500
 
+
+@app.get("/api/security-testing/status")
+def security_testing_status():
+    from zap_security import integration_status
+    return jsonify(integration_status())
+
+@app.post("/api/security-testing/start")
+def security_testing_start():
+    from zap_security import start_passive_assessment, ZapConfigurationError, TargetScopeError
+    payload=request.get_json(silent=True) or {}
+    if payload.get("authorised") is not True or not str(payload.get("authorisation_reference") or "").strip():
+        return jsonify(error="Confirm written permission and provide its reference before starting an assessment."),403
+    try:
+        result=start_passive_assessment(payload.get("url"))
+        result["authorisation_reference"]=str(payload.get("authorisation_reference"))[:120]
+        app.logger.info("ZAP passive assessment started: scan_id=%s host=%s authorisation_reference=%s",result["scan_id"],result["host"],result["authorisation_reference"])
+        return jsonify(result),202
+    except TargetScopeError as exc: return jsonify(error=str(exc)),400
+    except ZapConfigurationError as exc: return jsonify(error=str(exc)),503
+
+@app.post("/api/security-testing/status")
+def security_testing_scan_status():
+    from zap_security import assessment_status, ZapConfigurationError, TargetScopeError
+    payload=request.get_json(silent=True) or {}
+    try: return jsonify(assessment_status(payload.get("scan_id"),payload.get("url")))
+    except TargetScopeError as exc: return jsonify(error=str(exc)),400
+    except ZapConfigurationError as exc: return jsonify(error=str(exc)),503
+
 @app.after_request
 def security_headers(response):
     response.headers["X-Content-Type-Options"] = "nosniff"
