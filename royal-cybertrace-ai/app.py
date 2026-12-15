@@ -337,7 +337,9 @@ def security_testing_status():
 def security_testing_start():
     from zap_security import start_passive_assessment, ZapConfigurationError, TargetScopeError, operator_token_valid
     payload=request.get_json(silent=True) or {}
-    if not operator_token_valid(request.headers.get("X-CyberTrace-Operator-Token")):\n        return jsonify(error="Operator access token is missing or invalid."), 401\n    if payload.get("authorised") is not True or not str(payload.get("authorisation_reference") or "").strip():
+    if not operator_token_valid(request.headers.get("X-CyberTrace-Operator-Token")):
+        return jsonify(error="Operator access token is missing or invalid."), 401
+    if payload.get("authorised") is not True or not str(payload.get("authorisation_reference") or "").strip():
         return jsonify(error="Confirm written permission and provide its reference before starting an assessment."),403
     try:
         result=start_passive_assessment(payload.get("url"))
@@ -350,6 +352,8 @@ def security_testing_start():
 @app.post("/api/security-testing/status")
 def security_testing_scan_status():
     from zap_security import assessment_status, ZapConfigurationError, TargetScopeError, operator_token_valid
+    if not operator_token_valid(request.headers.get("X-CyberTrace-Operator-Token")):
+        return jsonify(error="Operator access token is missing or invalid."), 401
     payload=request.get_json(silent=True) or {}
     try: return jsonify(assessment_status(payload.get("scan_id"),payload.get("url")))
     except TargetScopeError as exc: return jsonify(error=str(exc)),400
