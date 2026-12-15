@@ -7,6 +7,10 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 - Public domain DNS resolution and IP classification.
 - Public RDAP registration metadata (when available).
 - Public TLS certificate metadata.
+- Public Certificate Transparency search via crt.sh, including certificate names and validity metadata.
+- External threat-intelligence source directory: VirusTotal, urlscan.io, ICANN Lookup, Google Safe Browsing, AbuseIPDB and Shodan.
+- Guided evidence workflow for payments, files, timelines and provider/police referrals.
+- Royal FinTech-branded footer linking to https://royalfintech.github.io/.
 - Case notes and evidence register stored in the user's browser.
 - JSON case export and print-friendly report.
 - No login credentials, payment PINs, OTPs, wallet seed phrases or bank passwords are requested.
@@ -36,3 +40,20 @@ The included `render.yaml` describes a single free Python web service in Frankfu
 ## Evidence handling
 
 Keep originals unchanged. Record who collected each item, when it was collected, and where the original is stored. Hashes generated in the browser help detect later changes but do not independently establish authenticity or chain of custody.
+
+
+## Expanded public-source intelligence
+
+The Threat Intelligence workspace queries public Certificate Transparency records via crt.sh and links investigators to established public reputation and registration services. External providers have their own terms, retention policies and visibility settings. Do not submit confidential victim data or session-bearing URLs to public scanners.
+
+## Legal access boundary
+
+This platform does not provide covert access to third-party systems, private CCTV, private databases, email accounts, mobile-money accounts or server consoles. Authorized incident response integrations can be added only for assets owned by the customer or where written authorization and a defined scope are recorded. Provider-held subscriber, payment and network records must be preserved and disclosed through the provider's lawful process.
+
+## Planned modules
+
+- Public blockchain transaction tracing using chain-specific public explorer APIs.
+- Phishing-domain and brand-impersonation correlation.
+- Consent-based endpoint and cloud audit-log ingestion.
+- Evidence chain-of-custody events, investigator roles and access audit logs.
+- Structured preservation and disclosure request templates for service providers and law enforcement.
