@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Royal CyberTrace AI emblem</title><desc id="desc">Gold crown above a navy cybersecurity shield containing a blue network globe and gold padlock.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".28" stop-color="#e8bd57"/><stop offset=".62" stop-color="#a87522"/><stop offset="1" stop-color="#ffe8a0"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b6ba8"/><stop offset=".5" stop-color="#092847"/><stop offset="1" stop-color="#020d1c"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#36c8ff"/><stop offset="1" stop-color="#0754a2"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<path d="M256 45 450 115v145c0 112-72 180-194 216C134 440 62 372 62 260V115Z" fill="#000" opacity=".35" filter="url(#shadow)"/>
+<path d="M256 35 449 104v151c0 111-72 180-193 218C135 435 63 366 63 255V104Z" fill="url(#blue)" stroke="url(#gold)" stroke-width="15"/>
+<path d="M256 59 426 119v135c0 95-62 157-170 193-108-36-170-98-170-193V119Z" fill="none" stroke="#36bfff" stroke-width="5"/>
+<path d="m105 112 31-61 56 40 64-76 64 76 56-40 31 61-82-17-69-59-69 59Z" fill="url(#gold)" stroke="#8b5b18" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="136" cy="49" r="12" fill="#ffe69a" stroke="#9c6b1e" stroke-width="5"/><circle cx="256" cy="15" r="15" fill="#ffe69a" stroke="#9c6b1e" stroke-width="5"/><circle cx="376" cy="49" r="12" fill="#ffe69a" stroke="#9c6b1e" stroke-width="5"/>
+<circle cx="256" cy="232" r="112" fill="#061a31" stroke="#d9b65f" stroke-width="5"/>
+<circle cx="256" cy="232" r="91" fill="url(#glow)" opacity=".28" stroke="#3bd0ff" stroke-width="3"/>
+<ellipse cx="256" cy="232" rx="42" ry="91" fill="none" stroke="#65d8ff" stroke-width="3"/><ellipse cx="256" cy="232" rx="91" ry="37" fill="none" stroke="#65d8ff" stroke-width="3"/>
+<path d="M165 232h182M256 141v182M190 174q66 47 132 0M190 290q66-47 132 0" fill="none" stroke="#65d8ff" stroke-width="2" opacity=".8"/>
+<g fill="#f2d68d"><circle cx="190" cy="179" r="5"/><circle cx="322" cy="179" r="5"/><circle cx="190" cy="285" r="5"/><circle cx="322" cy="285" r="5"/></g>
+<path d="M211 245v-25a45 45 0 0 1 90 0v25" fill="none" stroke="url(#gold)" stroke-width="17" stroke-linecap="round"/>
+<rect x="190" y="235" width="132" height="112" rx="19" fill="url(#gold)" stroke="#fff0b5" stroke-width="5"/>
+<circle cx="256" cy="278" r="14" fill="#08213c"/><path d="m248 288-8 33h32l-8-33" fill="#08213c"/>
+<g stroke="#e6c474" stroke-width="5" fill="none" stroke-linecap="round"><path d="M91 188h44l23 23M421 188h-44l-23 23M100 325h45l20-20M412 325h-45l-20-20"/></g>
+<g fill="#49caff"><circle cx="91" cy="188" r="7"/><circle cx="421" cy="188" r="7"/><circle cx="100" cy="325" r="7"/><circle cx="412" cy="325" r="7"/></g>
+</svg>
