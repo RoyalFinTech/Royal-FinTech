@@ -121,6 +121,22 @@
  </section>
  <section class="view" id="security">
  <div class="hero"><span class="tag">AUTHORISED SECURITY SYSTEMS</span><h2>CCTV, camera networks and video evidence.</h2><p>Review recordings and document camera incidents. Live integrations are reserved for systems you own or are explicitly authorised to administer.</p></div>
+ <div class="card" style="margin-top:15px">
+  <div class="cardhead"><div><h3>Authorised security assessment workspace</h3><div class="sub">Create a documented engagement before any deeper testing or CCTV integration.</div></div><span class="pill">SCOPE FIRST</span></div>
+  <div class="notice"><b>Permission boundary:</b> Royal CyberTrace only performs active checks when a customer controls the target or supplies verifiable written authorisation. This form records the declaration; it does not independently verify legal authority.</div>
+  <div class="row">
+   <div class="field"><label>Organisation / system owner</label><input id="authOrg" placeholder="Organisation name"></div>
+   <div class="field"><label>Authorised contact and role</label><input id="authContact" placeholder="Name, role, official email"></div>
+  </div>
+  <div class="field"><label>Approved assets in scope (one domain, IP, application or camera system per line)</label><textarea id="authScope" placeholder="example.org&#10;203.0.113.10&#10;Office NVR — serial / asset ID"></textarea></div>
+  <div class="row">
+   <div class="field"><label>Permission / contract reference</label><input id="authRef" placeholder="Contract, letter or ticket reference"></div>
+   <div class="field"><label>Authorisation expiry</label><input id="authExpiry" type="date"></div>
+  </div>
+  <label style="display:flex;gap:10px;align-items:flex-start;color:#c7d4e1;font-size:12px;margin:8px 0 14px"><input id="authConfirm" type="checkbox" style="margin-top:3px"> I confirm I am the system owner or an authorised representative, and that the listed assets and testing window are approved in writing.</label>
+  <button class="btn" onclick="saveAuthorisation()">Save authorised scope</button>
+  <div id="authSaved" class="result"></div>
+ </div>
  <div class="layout" style="margin-top:15px">
   <div>
    <div class="card"><div class="cardhead"><div><h3>Review supplied footage</h3><div class="sub">Preview a recording on this device and calculate a SHA-256 fingerprint. The original file is not uploaded.</div></div><span class="pill">LOCAL REVIEW</span></div>
@@ -224,6 +240,19 @@ async function deriveBackupKey(password,salt){let material=await crypto.subtle.i
 function toB64(bytes){let s="";for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s)}
 function fromB64(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0))}
 async function previewCameraFootage(ev){let f=ev.target.files&&ev.target.files[0];if(!f)return;let v=document.getElementById("cameraPreview");if(v.dataset.url)URL.revokeObjectURL(v.dataset.url);let url=URL.createObjectURL(f);v.dataset.url=url;v.src=url;v.style.display="block";let hash=await crypto.subtle.digest("SHA-256",await f.arrayBuffer()),hex=[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");document.getElementById("cameraMeta").innerHTML='<b>'+esc(f.name)+'</b><div class="sub">Size: '+(f.size/1048576).toFixed(2)+' MB · Type: '+esc(f.type||"unknown")+' · SHA-256: '+hex+'</div>';document.getElementById("cameraMeta").classList.add("show");window.cameraReview={name:f.name,size:f.size,type:f.type,hash};let caseId=document.getElementById("cameraCase").value;if(caseId){db.evidence.push({id:crypto.randomUUID(),caseId,name:f.name,size:f.size,sizeLabel:(f.size/1048576).toFixed(2)+" MB",type:f.type,hash:hex,notes:"Video reviewed locally. Original file remains on this device.",created:new Date().toISOString()});}recordEvent("Video reviewed locally","Selected "+f.name+"; SHA-256 "+hex,caseId||null);save()}
+function saveAuthorisation(){
+ let org=document.getElementById("authOrg").value.trim(),contact=document.getElementById("authContact").value.trim(),scope=document.getElementById("authScope").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean),ref=document.getElementById("authRef").value.trim(),expiry=document.getElementById("authExpiry").value,confirmed=document.getElementById("authConfirm").checked;
+ if(!org||!contact||!scope.length||!ref||!expiry||!confirmed)return toast("Complete all authorisation details and confirm permission.");
+ if(new Date(expiry+"T23:59:59")<new Date())return toast("The authorisation expiry date must be in the future.");
+ db.authorisations=db.authorisations||[];
+ const item={id:crypto.randomUUID(),organisation:org,contact,scope,reference:ref,expires:expiry,declaredByUser:true,created:new Date().toISOString(),status:"DECLARED — NOT INDEPENDENTLY VERIFIED"};
+ db.authorisations.push(item);
+ recordEvent("Authorised assessment scope recorded",org+" · "+scope.length+" asset(s) · reference "+ref);
+ save();
+ document.getElementById("authSaved").classList.add("show");
+ document.getElementById("authSaved").innerHTML='<b>Scope declaration saved locally</b><div class="sub">'+esc(org)+' · '+scope.length+' asset(s) · expires '+esc(expiry)+'</div><div class="notice">Status: DECLARED — NOT INDEPENDENTLY VERIFIED. Keep the signed authorisation with the case. No active test or camera connection has been started.</div><div class="list">'+scope.map(x=>'<div class="item">'+esc(x)+'</div>').join("")+'</div>';
+ toast("Authorised scope declaration saved on this device.");
+}
 function recordCameraIncident(){let place=document.getElementById("cameraLocation").value.trim(),when=document.getElementById("cameraIncidentTime").value,notes=document.getElementById("cameraNotes").value.trim();if(!place||!when)return toast("Enter a camera reference and incident time.");let caseId=document.getElementById("cameraCase").value;recordEvent("Camera incident note",place+" · "+when+" · "+(notes||"No notes recorded"),caseId||null);save();["cameraLocation","cameraIncidentTime","cameraNotes"].forEach(id=>document.getElementById(id).value="");toast("Incident note saved locally.")}
 async function exportBackup(){let password=prompt("Create a password for this encrypted backup (at least 10 characters). You will need it to restore the file.");if(!password)return;if(password.length<10)return toast("Use at least 10 characters for the backup password.");try{let salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveBackupKey(password,salt),plain=new TextEncoder().encode(JSON.stringify({product:"Royal CyberTrace AI",format_version:1,exported_at:new Date().toISOString(),database:db})),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,plain);download("royal-cybertrace-encrypted-backup-"+new Date().toISOString().slice(0,10)+".rctbackup",{product:"Royal CyberTrace AI",encrypted:true,algorithm:"AES-256-GCM",kdf:"PBKDF2-SHA256",iterations:250000,salt:toB64(salt),iv:toB64(iv),ciphertext:toB64(new Uint8Array(cipher))});toast("Encrypted backup exported. Keep your password safe.");}catch(e){toast("Backup encryption failed: "+e.message)}}
 async function importBackup(ev){let file=ev.target.files&&ev.target.files[0];if(!file)return;try{let envelope=JSON.parse(await file.text()),data;if(envelope.encrypted){let password=prompt("Enter the password used when this backup was created.");if(!password)return;let key=await deriveBackupKey(password,fromB64(envelope.salt)),plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:fromB64(envelope.iv)},key,fromB64(envelope.ciphertext));data=JSON.parse(new TextDecoder().decode(plain));}else{if(!confirm("This is an older unencrypted backup. Continue restoring it?"))return;data=envelope;}let incoming=data.database;if(!incoming||!Array.isArray(incoming.cases)||!Array.isArray(incoming.payments)||!Array.isArray(incoming.evidence))throw Error("This file is not a valid CyberTrace backup.");if(!confirm("Restore this backup and replace records currently stored in this browser? Export a backup first if you need current records."))return;db={cases:incoming.cases,payments:incoming.payments,evidence:incoming.evidence,scans:incoming.scans||[],events:incoming.events||[]};recordEvent("Backup restored","Restored records from "+file.name);save();toast("Backup restored on this device.");}catch(e){toast("Could not restore backup. Check the password and file.");}finally{ev.target.value=""}}
