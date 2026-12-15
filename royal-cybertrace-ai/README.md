@@ -10,6 +10,9 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 - Public Certificate Transparency search via crt.sh, including certificate names and validity metadata.
 - External threat-intelligence source directory: VirusTotal, urlscan.io, ICANN Lookup, Google Safe Browsing, AbuseIPDB and Shodan.
 - Guided evidence workflow for payments, files, timelines and provider/police referrals.
+- Royal CyberTrace emblem used in the sidebar, mobile header, favicon, branded splash screen and printable reports.
+- Local activity timeline for case creation, payment records, evidence hashing and public lookups.
+- Full local JSON backup export and restore.
 - Royal FinTech-branded footer linking to https://royalfintech.github.io/.
 - Case notes and evidence register stored in the user's browser.
 - JSON case export and print-friendly report.
@@ -20,7 +23,7 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 
 This is an evidence-organizing and passive domain-intelligence aid, not an attribution engine. A registrar record may be privacy-redacted. DNS, RDAP and TLS metadata cannot prove who operates a website or that a crime occurred. Blockchain address tracing requires a public wallet address and chain-specific explorer data; Wave account records must be requested by authorized investigators from Wave.
 
-Case data and uploaded evidence are not sent to this server. Case records are stored in the current browser profile only. Export reports regularly and keep original receipts separately. Clearing browser data or changing devices may remove local records.
+Case data and uploaded evidence are not sent to this server. Case records are stored in the current browser profile only. The activity timeline is a convenience log, not a certified or tamper-proof chain of custody. Export backups regularly and keep original receipts separately. Clearing browser data or changing devices may remove local records. A backup contains case details and should be protected as sensitive information.
 
 ## Run locally
 
