@@ -198,7 +198,7 @@ function renderScanFindings(d){
  '<h4 style="margin:18px 0 8px">IP network registration</h4><div class="sub">This identifies registered network allocations, not necessarily the website operator.</div><div class="list" style="margin-top:9px">'+(networks||'<div class="empty">No IP network details returned.</div>')+'</div>'+
  '<div class="notice">'+esc(reg.notice||"Registration information may be privacy protected.")+' '+esc(d.assessment_note||"")+'</div>'+
  '<div class="sub">Sources: '+esc((d.sources||[]).join(" · "))+'</div>'+
- '<div class="row" style="margin-top:12px"><button class="btn secondary" onclick="downloadScan()">Download full investigation JSON</button><button class="btn ghost" onclick="showView(\'intel\')">Open threat intelligence tools</button></div>';
+ '<div class="row" style="margin-top:12px"><button class="btn secondary" onclick="downloadScan()">Download full investigation JSON</button><button class="btn ghost" onclick="showView('intel')">Open threat intelligence tools</button></div>';
 }
 async function runScan(){
  let btn=document.getElementById("scanBtn"),out=document.getElementById("scanResult");
