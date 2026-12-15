@@ -93,6 +93,18 @@ def entity_name(entities, role):
             return entity.get("handle")
     return None
 
+def email_security_checks(host, dns):
+    txt = [str(a.get('data', '')).strip('"') for a in (dns.get('TXT', {}).get('answers', []) or [])]
+    dmarc_data = doh_records('_dmarc.' + host, 'TXT')
+    dmarc_txt = [str(a.get('data', '')).strip('"') for a in (dmarc_data.get('answers', []) or [])]
+    spf = next((x for x in txt if x.lower().startswith('v=spf1')), None)
+    dmarc = next((x for x in dmarc_txt if x.lower().startswith('v=dmarc1')), None)
+    caa = dns.get('CAA', {}).get('answers', []) or []
+    ds = dns.get('DS', {}).get('answers', []) or []
+    return {'SPF': {'status': 'published' if spf else 'not found', 'detail': spf or 'No SPF TXT policy returned at the domain apex.'},
+            'DMARC': {'status': 'published' if dmarc else 'not found', 'detail': dmarc or 'No DMARC policy returned at _dmarc.' + host},
+            'CAA': {'status': 'published' if caa else 'not found', 'detail': '; '.join(str(x.get('data')) for x in caa) or 'No CAA record returned.'},
+            'DNSSEC': {'status': 'DS record found' if ds else 'no DS record returned', 'detail': 'DS records are one signal of DNSSEC delegation; resolver validation is separate.'}}
 def inspect_tls(host, addresses):
     if not addresses:
         return {"status": "not checked", "reason": "No public IP address was resolved."}
@@ -171,7 +183,7 @@ def inspect_domain():
             ip_networks = list(pool.map(lookup_ip_network, addresses[:5]))
         result = {"domain": host, "checked_at": datetime.now(timezone.utc).isoformat(),
             "dns": {"addresses": addresses, "status": "resolved" if addresses else "no address records"},
-            "dns_records": dns, "registration": registration, "tls": tls, "ip_networks": ip_networks,
+            "dns_records": dns, "registration": registration, "tls": tls, "ip_networks": ip_networks, "email_security": email_security_checks(host, dns),
             "sources": ["Cloudflare DNS over HTTPS", "Google Public DNS fallback", "IANA RDAP bootstrap", "Public IP RDAP", "TLS handshake"],
             "assessment": "Unverified",
             "assessment_note": "These are public technical observations, not proof of fraud, ownership or identity. A missing record can be normal or caused by registry/resolver limitations. Preserve payment receipts and request beneficiary information through Wave and law enforcement.",
