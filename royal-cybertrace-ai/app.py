@@ -111,6 +111,33 @@ def inspect_domain():
         app.logger.exception("Domain investigation failed")
         return jsonify(error="The lookup could not be completed. Try again later."), 502
 
+@app.post("/api/cert-transparency")
+def certificate_transparency():
+    payload = request.get_json(silent=True) or {}
+    try:
+        host = normalize_domain(payload.get("url"))
+        # Public Certificate Transparency metadata only; no connection to the target.
+        response = requests.get("https://crt.sh/", params={"q": "%." + host, "output": "json"},
+                                headers={"User-Agent": "RoyalCyberTraceAI/1.1"}, timeout=12)
+        if not response.ok:
+            return jsonify(error="Public certificate transparency service is temporarily unavailable."), 502
+        rows = response.json()
+        records = {}
+        for row in rows[:500]:
+            key = (row.get("id"), row.get("name_value"), row.get("not_before"), row.get("not_after"))
+            records[key] = {"id": row.get("id"), "names": row.get("name_value"),
+                            "issuer": row.get("issuer_name"), "valid_from": row.get("not_before"),
+                            "valid_until": row.get("not_after")}
+        return jsonify(domain=host, checked_at=datetime.now(timezone.utc).isoformat(),
+                       source="crt.sh public Certificate Transparency logs", total_records=len(rows),
+                       certificates=list(records.values())[:100],
+                       limitation="Certificate logs do not identify who controls a website or prove fraud.")
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    except Exception:
+        app.logger.exception("Certificate transparency lookup failed")
+        return jsonify(error="Certificate transparency lookup could not be completed."), 502
+
 @app.after_request
 def security_headers(response):
     response.headers["X-Content-Type-Options"] = "nosniff"
