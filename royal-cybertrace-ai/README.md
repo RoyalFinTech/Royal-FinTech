@@ -72,3 +72,8 @@ This platform does not provide covert access to third-party systems, private CCT
 - Consent-based endpoint and cloud audit-log ingestion.
 - Evidence chain-of-custody events, investigator roles and access audit logs.
 - Structured preservation and disclosure request templates for service providers and law enforcement.
+
+
+## Web posture report interpretation
+
+The Web & API Security Posture panel currently performs a single unauthenticated HTTPS HEAD request to the supplied public hostname. It reports selected response headers and any Set-Cookie attributes visible on that response. Its percentage is only the proportion of selected headers observed; it is not a vulnerability score, penetration-test result, compliance rating or guarantee of safety. A HEAD response may differ from the pages, API routes, authenticated sessions and browser behaviour used by a real application. A full OWASP assessment requires an explicitly authorised scope, a documented test plan, safe test accounts and human review.
