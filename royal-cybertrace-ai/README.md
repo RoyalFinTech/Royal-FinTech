@@ -82,3 +82,10 @@ This platform does not provide covert access to third-party systems, private CCT
 ## Web posture report interpretation
 
 The Web & API Security Posture panel currently performs a single unauthenticated HTTPS HEAD request to the supplied public hostname. It reports selected response headers and any Set-Cookie attributes visible on that response. Its percentage is only the proportion of selected headers observed; it is not a vulnerability score, penetration-test result, compliance rating or guarantee of safety. A HEAD response may differ from the pages, API routes, authenticated sessions and browser behaviour used by a real application. A full OWASP assessment requires an explicitly authorised scope, a documented test plan, safe test accounts and human review.
+
+
+## OWASP ZAP passive assessment integration
+
+Set these server-side environment variables: `ZAP_API_URL` (private/access-controlled ZAP API base URL), `ZAP_API_KEY` (server-only API key), and `ZAP_ALLOWED_TARGETS` (comma-separated exact approved hostnames). The adapter starts ZAP spidering and reads passive alerts only; it never invokes the active scanner. Targets must match the exact allowlist and resolve exclusively to globally routable public addresses. The UI requires an authorisation declaration and reference, but does not independently verify permission. Keep ZAP on a private network, restrict its API to this application, and never expose its API publicly.
+
+This integration is a first working foundation, not a complete penetration-testing service. It does not yet provide persistent server-side scan storage, investigator authentication/roles, immutable audit storage, automated PDF security reports, or API-definition import. Do not enable it publicly until authentication, rate limiting and durable audit storage are added. Passive alerts require human validation.
