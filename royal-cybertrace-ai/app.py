@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify, render_template
 from urllib.parse import urlparse
 import socket, ssl, ipaddress, re, requests
 from datetime import datetime, timezone
+from fraud_signals import assess_brand_lookalike
 from concurrent.futures import ThreadPoolExecutor
 
 app = Flask(__name__)
@@ -310,6 +311,21 @@ def certificate_transparency():
     except Exception:
         app.logger.exception("Certificate transparency lookup failed")
         return jsonify(error="Certificate transparency lookup could not be completed."), 502
+
+
+@app.post("/api/brand-lookalike")
+def brand_lookalike():
+    payload = request.get_json(silent=True) or {}
+    try:
+        result = assess_brand_lookalike(payload.get("brand"), payload.get("domain"))
+        result["checked_at"] = datetime.now(timezone.utc).isoformat()
+        result["source"] = "Local string-pattern comparison; no external scan performed"
+        return jsonify(result)
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    except Exception:
+        app.logger.exception("Brand lookalike assessment failed")
+        return jsonify(error="The brand lookalike review could not be completed."), 500
 
 @app.after_request
 def security_headers(response):
