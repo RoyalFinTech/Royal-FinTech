@@ -12,7 +12,7 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 - Guided evidence workflow for payments, files, timelines and provider/police referrals.
 - Royal CyberTrace emblem used in the sidebar, mobile header, favicon, branded splash screen and printable reports.
 - Local activity timeline for case creation, payment records, evidence hashing and public lookups.
-- Full local JSON backup export and restore.
+- Password-encrypted backup export and restore using browser-side AES-256-GCM with PBKDF2-SHA256 key derivation.
 - Royal FinTech-branded footer linking to https://royalfintech.github.io/.
 - Case notes and evidence register stored in the user's browser.
 - JSON case export and print-friendly report.
@@ -23,7 +23,7 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 
 This is an evidence-organizing and passive domain-intelligence aid, not an attribution engine. A registrar record may be privacy-redacted. DNS, RDAP and TLS metadata cannot prove who operates a website or that a crime occurred. Blockchain address tracing requires a public wallet address and chain-specific explorer data; Wave account records must be requested by authorized investigators from Wave.
 
-Case data and uploaded evidence are not sent to this server. Case records are stored in the current browser profile only. The activity timeline is a convenience log, not a certified or tamper-proof chain of custody. Export backups regularly and keep original receipts separately. Clearing browser data or changing devices may remove local records. A backup contains case details and should be protected as sensitive information.
+Case data and uploaded evidence are not sent to this server. Case records are stored in the current browser profile only. The activity timeline is a convenience log, not a certified or tamper-proof chain of custody. Export backups regularly and keep original receipts separately. Clearing browser data or changing devices may remove local records. Encrypted backups protect the exported JSON with a password-derived key. If the password is lost, the backup cannot be decrypted. The original evidence files are not included. The activity timeline is not a certified or tamper-proof chain of custody.
 
 ## Run locally
 
