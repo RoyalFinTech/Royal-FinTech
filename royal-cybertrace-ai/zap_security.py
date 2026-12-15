@@ -1,5 +1,5 @@
 """Scoped OWASP ZAP passive assessment adapter."""
-import ipaddress,os,socket
+import ipaddress,os,socket,hmac
 from datetime import datetime,timezone
 from urllib.parse import urlparse,urlunparse
 import requests
@@ -12,11 +12,15 @@ def _zap_config():
  p=urlparse(base)
  if p.scheme not in ("http","https") or not p.hostname or p.username or p.password or p.query or p.fragment: raise ZapConfigurationError("ZAP_API_URL must be a valid HTTP(S) base URL without credentials or query parameters.")
  return base,key
+def operator_token_configured(): return bool(os.getenv("ZAP_OPERATOR_TOKEN", "").strip())
+def operator_token_valid(candidate):
+ expected=os.getenv("ZAP_OPERATOR_TOKEN","").strip()
+ return bool(expected and candidate and hmac.compare_digest(expected,str(candidate)))
 def integration_status():
  try:
   base,_=_zap_config()
-  return {"configured":True,"endpoint":urlparse(base).hostname,"allowed_target_count":len(_allowed_hosts()),"active_scanning":False,"mode":"Passive spider + passive findings only","message":"ZAP configuration detected. The API key is kept server-side."}
- except ZapConfigurationError as e: return {"configured":False,"endpoint":None,"allowed_target_count":len(_allowed_hosts()),"active_scanning":False,"mode":"Unavailable","message":str(e)}
+  return {"configured":True,"endpoint":urlparse(base).hostname,"allowed_target_count":len(_allowed_hosts()),"active_scanning":False,"operator_access_ready":operator_token_configured(),"mode":"Passive spider + passive findings only","message":"ZAP configuration detected. Operator token configured." if operator_token_configured() else "ZAP is configured, but ZAP_OPERATOR_TOKEN is missing; scan actions are locked."}
+ except ZapConfigurationError as e: return {"configured":False,"endpoint":None,"allowed_target_count":len(_allowed_hosts()),"active_scanning":False,"operator_access_ready":operator_token_configured(),"mode":"Unavailable","message":str(e)}
 def validate_target(raw_url):
  raw=str(raw_url or "").strip()
  if not raw or len(raw)>2048: raise TargetScopeError("Enter a valid target URL.")
