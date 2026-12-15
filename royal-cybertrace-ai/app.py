@@ -195,6 +195,40 @@ def inspect_domain():
         app.logger.exception("Domain investigation failed")
         return jsonify(error="The lookup could not be completed. Try again later."), 502
 
+@app.post("/api/ip-intel")
+def ip_intelligence():
+    payload = request.get_json(silent=True) or {}
+    raw = str(payload.get("ip") or "").strip()
+    try:
+        address = ipaddress.ip_address(raw)
+        if not address.is_global:
+            return jsonify(error="Only globally routable public IP addresses can be checked."), 400
+        response = requests.get("https://rdap.org/ip/" + str(address),
+            headers={"Accept": "application/rdap+json", **UA}, timeout=10)
+        if not response.ok:
+            return jsonify(error="The public IP registration service did not return a record."), 502
+        obj = response.json()
+        reverse = None
+        try:
+            reverse = socket.gethostbyaddr(str(address))[0]
+        except Exception:
+            pass
+        entities = []
+        for entity in (obj.get("entities") or [])[:15]:
+            entities.append({"handle": entity.get("handle"), "roles": entity.get("roles")})
+        return jsonify(ip=str(address), checked_at=datetime.now(timezone.utc).isoformat(),
+            network_name=obj.get("name"), handle=obj.get("handle"),
+            start_address=obj.get("startAddress"), end_address=obj.get("endAddress"),
+            country=obj.get("country"), network_type=obj.get("type"),
+            registration_events=obj.get("events", [])[:10], entities=entities,
+            reverse_dns=reverse, source="Public RDAP and reverse DNS",
+            limitation="Network registration identifies an allocation holder or service provider, not the individual operating a website or device. Reverse DNS is operator-controlled and may be absent or generic.")
+    except ValueError:
+        return jsonify(error="Enter a valid public IPv4 or IPv6 address."), 400
+    except Exception:
+        app.logger.exception("IP intelligence lookup failed")
+        return jsonify(error="The public IP intelligence lookup could not be completed."), 502
+
 @app.post("/api/cert-transparency")
 def certificate_transparency():
     payload = request.get_json(silent=True) or {}
