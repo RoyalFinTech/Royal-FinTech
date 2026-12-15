@@ -9,6 +9,8 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 - Public TLS certificate metadata with readable issuer, subject and validity details.
 - Public IP network RDAP registration context for resolved addresses (network holder, not personal attribution).
 - Public Certificate Transparency search via crt.sh, including certificate names and validity metadata.
+- Public IPv4/IPv6 intelligence: globally routable address validation, RDAP network allocation and entity context, registration events and reverse-DNS hostname lookup.
+- Direct cross-check links to VirusTotal and AbuseIPDB public IP reputation pages; those services may require accounts for expanded reports.
 - External threat-intelligence source directory: VirusTotal, urlscan.io, ICANN Lookup, Google Safe Browsing, AbuseIPDB and Shodan.
 - Guided evidence workflow for payments, files, timelines and provider/police referrals.
 - Local CCTV footage preview and SHA-256 hashing, optional case linking, and camera incident notes. Video files remain on the investigator's device; this is not a live camera connector.
@@ -22,7 +24,7 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 - Case notes and evidence register stored in the user's browser.
 - JSON case export and print-friendly report.
 - No login credentials, payment PINs, OTPs, wallet seed phrases or bank passwords are requested.
-- No exploit attempts, password attacks, vulnerability scans, hidden scraping or access to private systems.
+- No exploit attempts, password attacks, covert monitoring, unauthorized vulnerability scans, port scans, hidden scraping or access to private systems. No unauthorized backend or CCTV access.
 
 ## Authorised security assessments
 
