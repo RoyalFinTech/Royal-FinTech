@@ -1,0 +1,23 @@
+name: CyberTrace tests
+on:
+  push:
+    paths:
+      - "royal-cybertrace-ai/**"
+      - ".github/workflows/cybertrace-tests.yml"
+  pull_request:
+    paths:
+      - "royal-cybertrace-ai/**"
+      - ".github/workflows/cybertrace-tests.yml"
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: royal-cybertrace-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
