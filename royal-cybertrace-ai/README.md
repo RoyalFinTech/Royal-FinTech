@@ -4,9 +4,10 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 
 ## Current release: safe investigation foundation
 
-- Public domain DNS resolution and IP classification.
-- Public RDAP registration metadata (when available).
-- Public TLS certificate metadata.
+- Multi-record DNS intelligence (A, AAAA, CNAME, MX, NS, TXT, CAA, SOA and DS) via two public DNS-over-HTTPS resolvers.
+- IANA RDAP bootstrap to find the appropriate registry, with fallback and clearer missing-record explanations.
+- Public TLS certificate metadata with readable issuer, subject and validity details.
+- Public IP network RDAP registration context for resolved addresses (network holder, not personal attribution).
 - Public Certificate Transparency search via crt.sh, including certificate names and validity metadata.
 - External threat-intelligence source directory: VirusTotal, urlscan.io, ICANN Lookup, Google Safe Browsing, AbuseIPDB and Shodan.
 - Guided evidence workflow for payments, files, timelines and provider/police referrals.
