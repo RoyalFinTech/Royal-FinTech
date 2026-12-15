@@ -100,6 +100,12 @@
     <button class="btn" id="ctBtn" onclick="runCT()">Search certificate records ↗</button><div class="result" id="ctResult"></div>
     <div class="notice">Certificate records can reveal historical subdomains and hosting clues. They do not prove ownership, criminality or access to a server.</div>
    </div>
+   <div class="card"><div class="cardhead"><div><h3>Public IP & infrastructure intelligence</h3><div class="sub">Check a public IP address against internet registration records and reverse DNS. This does not probe ports or access the device.</div></div><span class="pill">PASSIVE LOOKUP</span></div>
+    <div class="field"><label>Public IPv4 or IPv6 address</label><input id="ipIntelInput" inputmode="url" placeholder="e.g. 8.8.8.8"></div>
+    <button class="btn" id="ipIntelBtn" onclick="runIPIntel()">Investigate public IP ↗</button>
+    <div class="result" id="ipIntelResult"></div>
+    <div class="notice">The result identifies the registered network or service provider, not the person behind an IP address. VPNs, proxies, shared hosting and mobile networks can obscure the original source.</div>
+   </div>
    <div class="card"><h3>External intelligence sources</h3><p class="sub">Open trusted public services to cross-check the same domain. Some services may require an account or API key for advanced results.</p>
     <div class="intel-links" id="intelLinks">
      <a class="intel-link" href="https://www.virustotal.com/gui/home/search" target="_blank" rel="noopener">VirusTotal <small>Community URL and domain reputation reports</small></a>
@@ -228,6 +234,19 @@ async function runScan(){
   out.innerHTML=renderScanFindings(d);window.lastScan=d;toast("Expanded public investigation completed.");
  }catch(e){out.innerHTML='<span class="danger">'+esc(e.message)+'</span>'}
  finally{btn.disabled=false;btn.textContent="Investigate website ↗"}
+}
+async function runIPIntel(){
+ let input=document.getElementById("ipIntelInput"),btn=document.getElementById("ipIntelBtn"),out=document.getElementById("ipIntelResult");
+ btn.disabled=true;btn.textContent="Checking public IP registration…";out.classList.add("show");out.textContent="Querying public RDAP and reverse DNS…";
+ try{
+  let r=await fetch("/api/ip-intel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ip:input.value.trim()})});
+  let d=await r.json();if(!r.ok)throw Error(d.error||"Lookup failed");
+  let events=(d.registration_events||[]).map(x=>'<div class="item"><b>'+esc(x.eventAction||"Registry event")+'</b><small>'+esc(x.eventDate||"Date not supplied")+'</small></div>').join("");
+  let entities=(d.entities||[]).map(x=>'<div class="item"><b>'+esc(x.handle||"Network entity")+'</b><small>'+esc((x.roles||[]).join(", "))+'</small></div>').join("");
+  out.innerHTML='<div class="cardhead"><b>Public IP intelligence</b><span class="pill">UNVERIFIED · PUBLIC DATA</span></div><div class="kv"><span>IP address</span><span>'+esc(d.ip)+'</span><span>Network name</span><span>'+esc(d.network_name||"Not returned")+'</span><span>Network handle</span><span>'+esc(d.handle||"Not returned")+'</span><span>Address range</span><span>'+esc((d.start_address||"—")+" – "+(d.end_address||"—"))+'</span><span>Country</span><span>'+esc(d.country||"Not returned")+'</span><span>Network type</span><span>'+esc(d.network_type||"Not returned")+'</span><span>Reverse DNS</span><span>'+esc(d.reverse_dns||"No PTR hostname returned")+'</span><span>Checked</span><span>'+esc(d.checked_at)+'</span></div><h4>Registry entities</h4><div class="list">'+(entities||'<div class="empty">No entity details returned.</div>')+'</div><h4>Registry events</h4><div class="list">'+(events||'<div class="empty">No event history returned.</div>')+'</div><div class="notice">'+esc(d.limitation)+'</div><div class="row"><a class="btn secondary" target="_blank" rel="noopener" href="https://www.virustotal.com/gui/ip-address/'+encodeURIComponent(d.ip)+'">VirusTotal reputation ↗</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.abuseipdb.com/check/'+encodeURIComponent(d.ip)+'">AbuseIPDB reports ↗</a></div>';
+  db.scans.push({kind:"public-ip-intelligence",...d});recordEvent("Public IP intelligence lookup","Checked "+d.ip+" using public RDAP and reverse DNS");save();toast("Public IP intelligence lookup completed.");
+ }catch(e){out.innerHTML='<span class="danger">'+esc(e.message)+'</span>'}
+ finally{btn.disabled=false;btn.textContent="Investigate public IP ↗"}
 }
 async function runCT(){let btn=document.getElementById("ctBtn"),out=document.getElementById("ctResult");btn.disabled=true;btn.textContent="Searching public certificate logs…";out.classList.add("show");out.textContent="Querying public Certificate Transparency records…";try{let r=await fetch("/api/cert-transparency",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:document.getElementById("ctDomain").value})});let d=await r.json();if(!r.ok)throw Error(d.error||"Lookup failed");let rows=d.certificates||[];out.innerHTML='<div class="cardhead"><b>'+rows.length+' certificate records shown</b><span class="pill">PUBLIC DATA</span></div><div class="sub">Domain: '+esc(d.domain)+' · Total returned: '+esc(d.total_records)+'</div>'+(rows.length?'<div style="overflow:auto;margin-top:10px"><table class="table"><thead><tr><th>Names</th><th>Issuer</th><th>Valid from</th><th>Valid until</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.names||"—")+'</td><td>'+esc(x.issuer||"—")+'</td><td>'+esc(x.valid_from||"—")+'</td><td>'+esc(x.valid_until||"—")+'</td></tr>').join("")+'</tbody></table></div>':'<p class="sub">No certificate records were returned.</p>')+'<div class="notice">'+esc(d.limitation)+'</div>';window.lastCT=d;recordEvent("Certificate transparency lookup","Queried public certificate logs for "+d.domain);save();toast("Certificate transparency search completed.");}catch(e){out.innerHTML='<span class="danger">'+esc(e.message)+'</span>'}finally{btn.disabled=false;btn.textContent="Search certificate records ↗"}}
 function downloadScan(){if(window.lastScan)download("cybertrace-domain-lookup.json",window.lastScan)}
