@@ -89,3 +89,19 @@ The Web & API Security Posture panel currently performs a single unauthenticated
 Set these server-side environment variables: `ZAP_API_URL` (private/access-controlled ZAP API base URL), `ZAP_API_KEY` (server-only API key), `ZAP_OPERATOR_TOKEN` (a separate shared operator access token), and `ZAP_ALLOWED_TARGETS` (comma-separated exact approved hostnames). The adapter starts ZAP spidering and reads passive alerts only; it never invokes the active scanner. Targets must match the exact allowlist and resolve exclusively to globally routable public addresses. The UI requires the operator token plus an authorisation declaration and reference, but does not independently verify permission. Keep the operator token private; it is sent only in a request header and is not saved in browser storage. Keep ZAP on a private network, restrict its API to this application, and never expose its API publicly.
 
 This integration is a first working foundation, not a complete penetration-testing service. It does not yet provide persistent server-side scan storage, investigator authentication/roles, immutable audit storage, automated PDF security reports, or API-definition import. Do not enable it publicly until authentication, rate limiting and durable audit storage are added. Passive alerts require human validation.
+
+
+## OWASP ZAP setup and cost
+
+ZAP itself is free and open-source under the Apache License 2.0. No ZAP account, subscription, paid licence, or purchased API credentials are required. Download the official desktop application or Docker image from https://www.zaproxy.org/download/.
+
+The API key used by CyberTrace is created locally by the ZAP operator when configuring or starting the ZAP instance; it is not issued by an OWASP account. In the desktop app, open Tools → Options → API to set or view the API key. In daemon mode, configure it with ZAP's `api.key` setting. Keep the key private and do not disable API-key protection. The separate `ZAP_OPERATOR_TOKEN` is a CyberTrace-side access control secret, not an OWASP credential.
+
+ZAP software has no usage fee. Hosting a continuously running ZAP service may have infrastructure costs depending on where it is hosted; free hosting limits, sleep behaviour, storage and resource constraints may affect reliability. Any third-party hosting or commercial add-on is separate and may charge. Do not purchase anything just to obtain a ZAP API key.
+
+Official references:
+- Download: https://www.zaproxy.org/download/
+- API setup and API key: https://www.zaproxy.org/docs/api/
+- Why an API key is required: https://www.zaproxy.org/faq/why-is-an-api-key-required-by-default/
+
+Setup sequence for CyberTrace: install/run ZAP in a private environment, set a strong API key, restrict API access to the CyberTrace service, then configure `ZAP_API_URL`, `ZAP_API_KEY`, `ZAP_OPERATOR_TOKEN` and the exact approved hostnames in `ZAP_ALLOWED_TARGETS` as private server environment settings. Never paste secrets into GitHub source files, public issues, screenshots or chat messages. The current CyberTrace connector remains passive-only; no active scan is enabled.
