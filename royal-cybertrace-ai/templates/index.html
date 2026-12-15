@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><title>Royal CyberTrace AI | Digital Forensics</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102944;--line:#1e3c5b;--gold:#d7b46a;--gold2:#f1d89d;--ink:#eef4fb;--muted:#93a8bd;--cyan:#69d3df;--green:#61d6a3;--red:#ff8d91;--shadow:0 18px 55px #02091470}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#173a5a 0,transparent 36%),var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#08182a;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 26px}.crest{width:42px;height:42px;border:1px solid #b99752;border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-size:22px;background:linear-gradient(145deg,#183652,#09182b)}.brand b{letter-spacing:.12em;font-size:12px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em}.navlabel{color:#69839c;font-size:10px;letter-spacing:.16em;padding:16px 10px 7px}.nav button{display:flex;gap:12px;align-items:center;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:10px;color:#a9bbcc;background:transparent;text-align:left;margin:3px 0}.nav button.active,.nav button:hover{color:var(--gold2);background:#142c45;border-color:#294766}.nav .ico{width:20px;text-align:center;font-size:17px}.sidefoot{position:absolute;bottom:20px;left:24px;right:20px;color:#70869c;font-size:11px}.main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:700}.top h1{font-size:25px;margin:4px 0 0;letter-spacing:-.03em}.status{border:1px solid #275342;background:#0d2b2a;color:#82e0b9;border-radius:30px;padding:7px 12px;font-size:11px;white-space:nowrap}.hero{border:1px solid #34516b;border-radius:18px;padding:26px;background:linear-gradient(115deg,#102b46,#0c1d32 68%,#182b3e);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #c8a85a30;border-radius:50%;right:-55px;top:-105px;box-shadow:0 0 0 25px #c8a85a08,0 0 0 55px #c8a85a06}.hero h2{font-size:23px;margin:7px 0 6px;max-width:650px}.hero p{color:#a9bdcf;margin:0;max-width:660px}.hero .tag{display:inline-flex;border:1px solid #a98c4b70;border-radius:20px;padding:4px 9px;color:var(--gold2);font-size:10px;letter-spacing:.1em}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.stat,.card{background:linear-gradient(160deg,#102943,#0b1d31);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:15px}.stat span{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:5px}.stat small{color:#708ba3;font-size:10px}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.8fr);gap:15px}.card{padding:19px;margin-bottom:15px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.card h3{font-size:15px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:3px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{color:#b7c8d8;font-size:11px;font-weight:600}.field input,.field textarea,.field select{width:100%;border:1px solid #294661;background:#07182a;color:var(--ink);padding:12px 13px;border-radius:9px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7b46a18}.field textarea{min-height:85px;resize:vertical}.btn{border:1px solid #9d8148;background:linear-gradient(135deg,#e2c47f,#b38c43);color:#101b29;padding:10px 15px;border-radius:9px;font-weight:750}.btn.secondary{background:#132d47;border-color:#31516d;color:#d6e3ee}.btn.ghost{background:transparent;border-color:#34516b;color:#b9cada}.btn:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.pill{border:1px solid #33536d;color:#a9bfd2;border-radius:30px;padding:4px 8px;font-size:10px}.result{display:none;margin-top:14px;border:1px solid #31516d;border-radius:11px;padding:13px;background:#091a2b}.result.show{display:block}.kv{display:grid;grid-template-columns:140px 1fr;gap:7px 12px;font-size:12px}.kv span:nth-child(odd){color:#829bb2}.kv span:nth-child(even){overflow-wrap:anywhere}.notice{padding:11px 13px;border-left:3px solid var(--gold);background:#d7b46a10;color:#c7d3df;border-radius:0 8px 8px 0;font-size:11px;margin:12px 0}.list{display:flex;flex-direction:column;gap:9px}.item{border:1px solid #25435f;background:#0a1b2d;border-radius:10px;padding:11px}.item b{font-size:12px}.item small{display:block;color:var(--muted);margin-top:3px}.empty{color:#8097ad;text-align:center;padding:24px 10px;font-size:12px}.view{display:none}.view.active{display:block}.toast{position:fixed;bottom:20px;right:20px;background:#15364d;border:1px solid #47718e;padding:11px 15px;border-radius:10px;display:none;z-index:5}.toast.show{display:block}.table{width:100%;border-collapse:collapse;font-size:11px}.table td,.table th{text-align:left;padding:9px;border-bottom:1px solid #203b55}.table th{color:#8fa8bd;font-weight:600}.muted{color:var(--muted)}.danger{color:var(--red)}.success{color:var(--green)}.footer{text-align:center;color:#657e96;font-size:10px;padding:25px}.mobilebar{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.mobilebar{display:flex;position:sticky;top:0;z-index:4;background:#08182af2;border-bottom:1px solid var(--line);padding:10px;gap:5px;overflow:auto}.mobilebar button{white-space:nowrap;background:transparent;border:1px solid transparent;color:#a9bbcc;padding:8px;border-radius:8px;font-size:11px}.mobilebar button.active{border-color:#9d8148;color:var(--gold2)}.main{padding-top:17px}.layout{grid-template-columns:1fr}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.top h1{font-size:21px}.hero{padding:19px}.hero h2{font-size:20px}.kv{grid-template-columns:105px 1fr}.row.mobile-stack{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<div class="mobilebar" id="mobileNav"></div>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="crest">♜</div><div><b>ROYAL CYBERTRACE</b><small>AI · DIGITAL FORENSICS</small></div></div>
+ <div class="navlabel">INVESTIGATION DESK</div><nav class="nav" id="sideNav"></nav>
+ <div class="sidefoot">ROYAL FINTECH COMPANY<br>Evidence first. Recovery through lawful channels.</div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">ROYAL FINTECH COMPANY / SECURITY INTELLIGENCE</div><h1 id="pageTitle">Investigation overview</h1></div><div class="status">● LOCAL EVIDENCE MODE</div></header>
+ <section class="view active" id="overview">
+  <div class="hero"><span class="tag">DIGITAL FORENSICS WORKSPACE</span><h2>Turn suspicious activity into organized, actionable evidence.</h2><p>Investigate public website signals, organize payment records, preserve evidence notes and prepare clear reports for banks, payment providers and law enforcement.</p></div>
+  <div class="stats">
+   <div class="stat"><span>Saved cases</span><strong id="caseCount">0</strong><small>In this browser</small></div>
+   <div class="stat"><span>Evidence entries</span><strong id="evidenceCount">0</strong><small>Files and records logged</small></div>
+   <div class="stat"><span>Payments recorded</span><strong id="paymentCount">0</strong><small>Manually documented</small></div>
+   <div class="stat"><span>Investigations run</span><strong id="scanCount">0</strong><small>Public metadata checks</small></div>
+  </div>
+  <div class="layout">
+   <div>
+    <div class="card"><div class="cardhead"><div><h3>Website intelligence</h3><div class="sub">Passive checks of public domain registration, DNS and HTTPS certificate metadata.</div></div><span class="pill">SAFE LOOKUP</span></div>
+     <div class="field"><label>Website address or domain</label><input id="scanUrl" value="https://gm.b5z0t.buzz/pages/tab/home/index" placeholder="https://example.com"></div>
+     <button class="btn" id="scanBtn" onclick="runScan()">Investigate website ↗</button>
+     <div class="result" id="scanResult"></div>
+     <div class="notice">This tool does not log in, probe ports, exploit vulnerabilities or access private data. Technical metadata alone cannot prove fraud or identify an operator.</div>
+    </div>
+    <div class="card"><div class="cardhead"><div><h3>Recent case activity</h3><div class="sub">Your latest locally saved investigation records.</div></div><button class="btn ghost" onclick="showView('cases')">Open cases</button></div><div id="recentCases" class="list"></div></div>
+   </div>
+   <div>
+    <div class="card"><div class="cardhead"><div><h3>Quick start</h3></div><span class="pill">GUIDED</span></div>
+     <div class="list">
+      <div class="item"><b>01 · Create a case</b><small>Give the incident a name and record the suspicious website.</small></div>
+      <div class="item"><b>02 · Add payment evidence</b><small>Record dates, amounts, payment provider and reference IDs. Never enter PINs or OTPs.</small></div>
+      <div class="item"><b>03 · Preserve originals</b><small>Keep original screenshots and receipts. Log a SHA-256 hash for each file.</small></div>
+      <div class="item"><b>04 · Export a report</b><small>Download a structured case file to share with authorized investigators.</small></div>
+     </div>
+    </div>
+    <div class="card"><h3>Safety reminder</h3><p class="sub">Never pay a further “tax”, unlock fee or recovery fee to release funds. Contact your payment provider and police promptly.</p><p class="sub">Royal CyberTrace AI is an evidence aid, not a law-enforcement service or a guarantee of recovery.</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="view" id="cases">
+  <div class="layout">
+   <div class="card"><div class="cardhead"><div><h3>Case register</h3><div class="sub">Create and manage investigation files stored on this device.</div></div></div><div id="caseList" class="list"></div></div>
+   <div class="card"><h3>Create a new case</h3><div class="field"><label>Case title</label><input id="newTitle" placeholder="e.g. Online task platform fraud"></div><div class="field"><label>Website / domain</label><input id="newDomain" placeholder="https://example.com"></div><div class="field"><label>Incident summary</label><textarea id="newSummary" placeholder="Describe what happened, when, and what the platform requested."></textarea></div><button class="btn" onclick="createCase()">Create case</button><div class="notice">Do not include passwords, account PINs, OTPs, identity document numbers or private keys.</div></div>
+  </div>
+  <div class="card" id="caseDetail" style="display:none"></div>
+ </section>
+ <section class="view" id="payments">
+  <div class="layout">
+   <div class="card"><h3>Payment evidence register</h3><p class="sub">Record transfers exactly as shown on original receipts.</p>
+    <div class="field"><label>Linked case</label><select id="payCase"></select></div>
+    <div class="row mobile-stack"><div class="field"><label>Payment provider</label><input id="payProvider" placeholder="Wave"></div><div class="field"><label>Amount</label><input id="payAmount" type="number" min="0" step="0.01" placeholder="1000"></div><div class="field"><label>Currency</label><select id="payCurrency"><option>GMD</option><option>USD</option><option>NGN</option><option>EUR</option></select></div></div>
+    <div class="row mobile-stack"><div class="field"><label>Payment date</label><input id="payDate" type="date"></div><div class="field"><label>Transaction reference</label><input id="payRef" placeholder="Receipt reference"></div></div>
+    <div class="field"><label>Recipient shown on receipt (optional)</label><input id="payRecipient" placeholder="Name or masked identifier"></div>
+    <div class="field"><label>Notes</label><textarea id="payNotes" placeholder="What did the recipient claim the payment was for?"></textarea></div><button class="btn" onclick="addPayment()">Save payment record</button>
+   </div>
+   <div class="card"><h3>Recorded payments</h3><div id="paymentList" class="list"></div><div class="notice">A completed mobile-money transfer is a payment record, not proof that the recipient is the platform operator. Ask Wave and police to establish beneficiary details.</div></div>
+  </div>
+ </section>
+ <section class="view" id="evidence">
+  <div class="layout">
+   <div class="card"><h3>Evidence collection log</h3><p class="sub">Select files from your phone. Files are hashed in your browser; they are not uploaded to this service.</p>
+    <div class="field"><label>Linked case</label><select id="evidenceCase"></select></div>
+    <div class="field"><label>Evidence files</label><input id="evidenceFiles" type="file" multiple accept="image/*,.pdf,.txt,.eml,.csv"></div>
+    <div class="field"><label>Collection notes</label><textarea id="evidenceNotes" placeholder="Where did this file come from? When was it collected?"></textarea></div><button class="btn" onclick="addEvidence()">Hash and log selected files</button>
+    <div class="notice">Keep the original files unchanged and backed up. A hash can help detect changes, but does not by itself prove when or how a file was created.</div>
+   </div>
+   <div class="card"><h3>Evidence register</h3><div id="evidenceList" class="list"></div></div>
+  </div>
+ </section>
+ <section class="view" id="reports">
+  <div class="layout">
+   <div class="card"><h3>Generate investigation report</h3><p class="sub">Create a structured summary for your bank, payment provider, lawyer or police.</p><div class="field"><label>Choose case</label><select id="reportCase"></select></div><div class="row mobile-stack"><button class="btn" onclick="exportCase()">Download JSON evidence file</button><button class="btn secondary" onclick="printCase()">Print / save PDF report</button></div><div class="notice">Review the report before sharing. Remove information that is not needed by the recipient. Keep your original evidence files separately.</div></div>
+   <div class="card"><h3>What the report contains</h3><div class="list"><div class="item"><b>Incident summary</b><small>Website, incident description and case dates.</small></div><div class="item"><b>Payment register</b><small>Provider, amount, currency, date and receipt reference.</small></div><div class="item"><b>Evidence register</b><small>File names, sizes, SHA-256 hashes and collection notes.</small></div><div class="item"><b>Technical findings</b><small>Public domain lookup results with limitations and timestamps.</small></div></div></div>
+  </div>
+ </section>
+ <section class="view" id="guide">
+  <div class="card"><h3>Investigation guide & tool explanations</h3><div class="list">
+   <div class="item"><b>Domain / RDAP lookup</b><small>RDAP can show public registration events, registrar information and name servers. Privacy services may hide registrant identities. A registrar is not necessarily the scammer.</small></div>
+   <div class="item"><b>DNS records</b><small>DNS maps a domain to internet addresses. Shared hosting and cloud providers mean an IP address rarely identifies a criminal by itself.</small></div>
+   <div class="item"><b>TLS certificate</b><small>HTTPS certificate details show whether a server presented a certificate and its validity dates. HTTPS does not mean a website is trustworthy.</small></div>
+   <div class="item"><b>Payment trail</b><small>Record each transfer from the original receipt. Only the payment provider and authorized investigators can access protected account and onward-transfer records.</small></div>
+   <div class="item"><b>SHA-256 evidence hash</b><small>A digital fingerprint of a file. If the file changes, its hash usually changes too. Preserve originals and document collection details.</small></div>
+   <div class="item"><b>Blockchain investigation</b><small>Public blockchain transactions can be followed using a transaction hash or wallet address and the correct network. This does not reveal a real-world identity automatically or reverse a transfer.</small></div>
+   <div class="item"><b>Recovery and reporting</b><small>Contact the payment provider immediately, request a case reference, and report to police. Do not pay recovery agents who promise guaranteed refunds.</small></div>
+  </div></div>
+ </section>
+ <div class="footer">ROYAL CYBERTRACE AI · POWERED BY ROYAL FINTECH COMPANY · Evidence first, lawful investigation always.</div>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const navItems=[["overview","▦","Overview"],["cases","▣","Case register"],["payments","↗","Payments"],["evidence","⌕","Evidence vault"],["reports","▤","Reports"],["guide","ⓘ","How it works"]];
+let db=JSON.parse(localStorage.getItem("rct_db_v1")||'{"cases":[],"payments":[],"evidence":[],"scans":[]}');
+function save(){localStorage.setItem("rct_db_v1",JSON.stringify(db));refresh()}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function nav(){let html=navItems.map(([id,ico,label])=>'<button data-view="'+id+'" onclick="showView(\''+id+'\')"><span class="ico">'+ico+'</span>'+label+'</button>').join("");document.getElementById("sideNav").innerHTML=html;document.getElementById("mobileNav").innerHTML=navItems.map(([id,ico,label])=>'<button data-view="'+id+'" onclick="showView(\''+id+'\')">'+ico+' '+label+'</button>').join("")}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));document.getElementById("pageTitle").textContent=({overview:"Investigation overview",cases:"Case register",payments:"Payment evidence",evidence:"Evidence vault",reports:"Investigation reports",guide:"How the tools work"})[id];refresh()}
+function refresh(){document.getElementById("caseCount").textContent=db.cases.length;document.getElementById("evidenceCount").textContent=db.evidence.length;document.getElementById("paymentCount").textContent=db.payments.length;document.getElementById("scanCount").textContent=db.scans.length;
+const renderList=(arr,empty)=>arr.length?arr.map(x=>'<div class="item"><b>'+esc(x.title||x.name||x.provider||"Evidence")+'</b><small>'+esc(x.domain||x.date||x.notes||x.ref||"")+'</small></div>').join():'<div class="empty">'+empty+'</div>';
+document.getElementById("recentCases").innerHTML=renderList(db.cases.slice(-4).reverse(),"No cases yet. Create your first investigation.");
+document.getElementById("caseList").innerHTML=db.cases.length?db.cases.slice().reverse().map(c=>'<div class="item"><b>'+esc(c.title)+'</b><small>'+esc(c.domain||"No website recorded")+' · '+new Date(c.created).toLocaleDateString()+'</small><button class="btn ghost" style="margin-top:8px" onclick="openCase(\''+c.id+'\')">View case</button></div>').join():'<div class="empty">No saved cases. Create one using the form.</div>';
+document.getElementById("paymentList").innerHTML=renderList(db.payments.slice().reverse(),"No payment records yet.");
+document.getElementById("evidenceList").innerHTML=db.evidence.length?db.evidence.slice().reverse().map(e=>'<div class="item"><b>'+esc(e.name)+'</b><small>'+esc(e.sizeLabel)+' · SHA-256: '+esc(e.hash)+'<br>'+esc(e.notes||"No notes")+'</small></div>').join():'<div class="empty">No evidence logged yet.</div>';
+["payCase","evidenceCase","reportCase"].forEach(id=>{let s=document.getElementById(id),old=s.value;s.innerHTML='<option value="">Select a case</option>'+db.cases.map(c=>'<option value="'+c.id+'">'+esc(c.title)+'</option>').join();if(db.cases.some(c=>c.id===old))s.value=old});
+}
+function createCase(){let title=document.getElementById("newTitle").value.trim();if(!title)return toast("Enter a case title.");db.cases.push({id:crypto.randomUUID(),title,domain:document.getElementById("newDomain").value.trim(),summary:document.getElementById("newSummary").value.trim(),created:new Date().toISOString(),findings:[]});["newTitle","newDomain","newSummary"].forEach(id=>document.getElementById(id).value="");save();toast("Case created on this device.")}
+function openCase(id){let c=db.cases.find(x=>x.id===id);if(!c)return;let box=document.getElementById("caseDetail");box.style.display="block";box.innerHTML='<div class="cardhead"><h3>'+esc(c.title)+'</h3><span class="pill">LOCAL CASE</span></div><p class="sub">'+esc(c.domain)+'</p><p>'+esc(c.summary)+'</p><p class="sub">Created '+new Date(c.created).toLocaleString()+'</p><button class="btn secondary" onclick="document.getElementById(\'reportCase\').value=\''+c.id+'\';showView(\'reports\')">Prepare report</button>';box.scrollIntoView({behavior:"smooth"})}
+function addPayment(){let caseId=document.getElementById("payCase").value,amount=Number(document.getElementById("payAmount").value);if(!caseId||!amount||amount<=0)return toast("Choose a case and enter a valid amount.");db.payments.push({id:crypto.randomUUID(),caseId,provider:document.getElementById("payProvider").value,amount,currency:document.getElementById("payCurrency").value,date:document.getElementById("payDate").value,ref:document.getElementById("payRef").value,recipient:document.getElementById("payRecipient").value,notes:document.getElementById("payNotes").value,created:new Date().toISOString()});["payProvider","payAmount","payDate","payRef","payRecipient","payNotes"].forEach(id=>document.getElementById(id).value="");save();toast("Payment record saved locally.")}
+async function addEvidence(){let files=[...document.getElementById("evidenceFiles").files],caseId=document.getElementById("evidenceCase").value;if(!caseId||!files.length)return toast("Choose a case and at least one file.");for(let f of files){let hash=await crypto.subtle.digest("SHA-256",await f.arrayBuffer());let hex=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("");db.evidence.push({id:crypto.randomUUID(),caseId,name:f.name,size:f.size,sizeLabel:(f.size/1024).toFixed(1)+" KB",type:f.type,hash:hex,notes:document.getElementById("evidenceNotes").value,created:new Date().toISOString()})}document.getElementById("evidenceFiles").value="";document.getElementById("evidenceNotes").value="";save();toast("File hashes recorded. Files remain on your device.")}
+async function runScan(){let btn=document.getElementById("scanBtn"),out=document.getElementById("scanResult");btn.disabled=true;btn.textContent="Checking public records…";out.classList.add("show");out.innerHTML="Contacting public DNS, RDAP and certificate services…";try{let r=await fetch("/api/inspect",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:document.getElementById("scanUrl").value})});let d=await r.json();if(!r.ok)throw Error(d.error||"Lookup failed");db.scans.push(d);save();out.innerHTML='<div class="cardhead"><b>Public technical findings</b><span class="pill">UNVERIFIED</span></div><div class="kv"><span>Domain</span><span>'+esc(d.domain)+'</span><span>DNS addresses</span><span>'+esc((d.dns.addresses||[]).join(", ")||d.dns.status)+'</span><span>Registration</span><span>'+esc(d.registration.status)+'</span><span>Registrar</span><span>'+esc(d.registration.registrar||"Not disclosed")+'</span><span>Created</span><span>'+esc(d.registration.created||"Not available")+'</span><span>Name servers</span><span>'+esc((d.registration.nameservers||[]).join(", ")||"Not available")+'</span><span>HTTPS</span><span>'+esc(d.tls.status)+'</span><span>Certificate issuer</span><span>'+esc(JSON.stringify(d.tls.issuer||"Not available"))+'</span><span>Checked</span><span>'+esc(d.checked_at)+'</span></div><div class="notice">'+esc(d.assessment_note)+'</div><button class="btn secondary" onclick="downloadScan()">Download lookup JSON</button>';window.lastScan=d;toast("Public lookup completed.");}catch(e){out.innerHTML='<span class="danger">'+esc(e.message)+'</span>'}finally{btn.disabled=false;btn.textContent="Investigate website ↗"}}
+function downloadScan(){if(window.lastScan)download("cybertrace-domain-lookup.json",window.lastScan)}
+function selectedCase(){return db.cases.find(c=>c.id===document.getElementById("reportCase").value)}
+function reportData(){let c=selectedCase();if(!c)return null;return {product:"Royal CyberTrace AI",generated_at:new Date().toISOString(),notice:"Evidence organizer and passive public-information aid. Not a legal finding or attribution.",case:c,payments:db.payments.filter(p=>p.caseId===c.id),evidence:db.evidence.filter(e=>e.caseId===c.id),technical_lookups:db.scans.filter(s=>s.domain===domainFrom(c.domain))}}
+function domainFrom(s){try{return new URL(s.includes("://")?s:"https://"+s).hostname}catch{return s}}
+function download(name,obj){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function exportCase(){let d=reportData();if(!d)return toast("Choose a case first.");download("royal-cybertrace-case-"+d.case.id+".json",d)}
+function printCase(){let d=reportData();if(!d)return toast("Choose a case first.");let w=window.open("","_blank");if(!w)return toast("Allow pop-ups to print the report.");w.document.write('<title>CyberTrace Case Report</title><style>body{font:14px Arial;margin:40px;color:#172536}h1{color:#153653}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>ROYAL CYBERTRACE AI</h1><h2>Investigation Evidence Report</h2><p>Generated '+esc(d.generated_at)+'</p><pre>'+esc(JSON.stringify(d,null,2))+'</pre><p>Prepared as an evidence-organizing aid. Findings require independent verification.</p>');w.document.close();w.print()}
+nav();refresh();
+</script>
+</body></html>
