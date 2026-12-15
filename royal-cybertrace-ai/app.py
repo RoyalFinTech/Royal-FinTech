@@ -195,6 +195,62 @@ def inspect_domain():
         app.logger.exception("Domain investigation failed")
         return jsonify(error="The lookup could not be completed. Try again later."), 502
 
+@app.post("/api/web-posture")
+def web_posture():
+    payload = request.get_json(silent=True) or {}
+    try:
+        host = normalize_domain(payload.get("url"))
+        # Resolve first and refuse private, loopback, link-local and reserved destinations.
+        addresses = public_addresses(host)
+        if not addresses:
+            return jsonify(error="The domain did not resolve to a public IP address."), 400
+        scheme = str(payload.get("scheme") or "https").lower()
+        if scheme not in ("http", "https"):
+            return jsonify(error="Choose HTTP or HTTPS."), 400
+        target = scheme + "://" + host + "/"
+        # HEAD only, no redirects, no cookies, no credentials and no crawling.
+        response = requests.head(target, headers=UA, timeout=8, allow_redirects=False,
+                                 verify=True)
+        headers = {k.lower(): v for k, v in response.headers.items()}
+        checks = []
+        def check(name, key, guidance, good=None):
+            value = headers.get(key)
+            checks.append({"control": name, "status": "present" if value else "missing",
+                           "observed": (value[:500] if value else None), "guidance": guidance})
+        check("Strict-Transport-Security", "strict-transport-security",
+              "For HTTPS sites, configure HSTS after confirming all subdomains support HTTPS.")
+        check("Content-Security-Policy", "content-security-policy",
+              "Define a restrictive CSP to reduce script injection and content-loading risks.")
+        check("X-Content-Type-Options", "x-content-type-options",
+              "Set nosniff to reduce MIME-type confusion.")
+        check("Referrer-Policy", "referrer-policy",
+              "Choose a privacy-preserving referrer policy.")
+        check("Permissions-Policy", "permissions-policy",
+              "Restrict browser features to those the site actually needs.")
+        check("Frame protection", "x-frame-options",
+              "Use frame-ancestors in CSP or X-Frame-Options to mitigate clickjacking.")
+        cookies = response.headers.get("Set-Cookie", "")
+        cookie_flags = []
+        if cookies:
+            low = cookies.lower()
+            for flag in ("secure", "httponly", "samesite"):
+                cookie_flags.append({"attribute": flag, "present": (flag in low)})
+        return jsonify(domain=host, checked_at=datetime.now(timezone.utc).isoformat(),
+            url=target, http_status=response.status_code, server_header=headers.get("server"),
+            powered_by=headers.get("x-powered-by"), redirect_not_followed=response.is_redirect,
+            security_headers=checks, set_cookie_observed=bool(cookies),
+            cookie_attributes=cookie_flags,
+            cors=headers.get("access-control-allow-origin"),
+            source="Single public HTTP HEAD response",
+            limitation="This is a lightweight, unauthenticated configuration review. Missing headers are not proof of a vulnerability. HEAD responses may differ from application pages; no crawling, payloads, login attempts, port scans or exploitation are performed.")
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    except requests.RequestException:
+        return jsonify(error="The public website did not return a usable HTTPS/HTTP header response. Check its availability and try again."), 502
+    except Exception:
+        app.logger.exception("Web posture check failed")
+        return jsonify(error="The web security posture check could not be completed."), 502
+
 @app.post("/api/ip-intel")
 def ip_intelligence():
     payload = request.get_json(silent=True) or {}
