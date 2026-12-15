@@ -12,6 +12,9 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 - External threat-intelligence source directory: VirusTotal, urlscan.io, ICANN Lookup, Google Safe Browsing, AbuseIPDB and Shodan.
 - Guided evidence workflow for payments, files, timelines and provider/police referrals.
 - Local CCTV footage preview and SHA-256 hashing, optional case linking, and camera incident notes. Video files remain on the investigator's device; this is not a live camera connector.
+- Authorised assessment scope register: organisation, responsible contact, approved assets, written-permission reference, expiry and explicit declaration. Scope declarations are stored locally and marked NOT INDEPENDENTLY VERIFIED.
+- Authorisation declarations are included in encrypted case backups. A declaration is a recordkeeping control, not proof of legal authority.
+- Security-system integration planning for customer-owned CCTV/NVR/VMS, with official APIs, customer-managed service accounts, role controls and audit trails as prerequisites.
 - The supplied Royal CyberTrace AI artwork is used in the sidebar, mobile header, favicon and branded splash screen.
 - Local activity timeline for case creation, payment records, evidence hashing and public lookups.
 - Password-encrypted backup export and restore using browser-side AES-256-GCM with PBKDF2-SHA256 key derivation.
@@ -20,6 +23,10 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 - JSON case export and print-friendly report.
 - No login credentials, payment PINs, OTPs, wallet seed phrases or bank passwords are requested.
 - No exploit attempts, password attacks, vulnerability scans, hidden scraping or access to private systems.
+
+## Authorised security assessments
+
+Before any future active assessment, obtain written permission from the system owner and define exact assets, permitted methods, test window, emergency contact and stop conditions. The current scope register records the customer's declaration only; it does not verify the document or launch tests. The current release does not attempt to log in to systems, bypass controls, discover CCTV devices, scan ports, exploit vulnerabilities or retrieve private camera feeds. Future integrations should use vendor-supported APIs and scoped credentials supplied by the customer, stored server-side in a secrets manager, with least-privilege access and immutable audit events. CCTV access must be limited to approved sites/devices and retention policies. Do not store camera passwords in browser storage or case notes.
 
 ## Important limitations
 
