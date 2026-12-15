@@ -22,3 +22,8 @@ class ZapSecurityTests(unittest.TestCase):
  @patch.dict(os.environ,{"ZAP_ALLOWED_TARGETS":"example.com"})
  def test_target_credentials_are_rejected(self):
   with self.assertRaises(zap_security.TargetScopeError): zap_security.validate_target("https://user:pass@example.com/")
+
+    @patch.dict(os.environ, {"ZAP_OPERATOR_TOKEN":"operator-secret"})
+    def test_operator_token_is_compared(self):
+        self.assertTrue(zap_security.operator_token_valid("operator-secret"))
+        self.assertFalse(zap_security.operator_token_valid("wrong"))
