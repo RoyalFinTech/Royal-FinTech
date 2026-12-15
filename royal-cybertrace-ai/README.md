@@ -9,6 +9,7 @@ Digital forensics and fraud-evidence workspace by Royal FinTech Company.
 - Public TLS certificate metadata with readable issuer, subject and validity details.
 - Public IP network RDAP registration context for resolved addresses (network holder, not personal attribution).
 - Public Certificate Transparency search via crt.sh, including certificate names and validity metadata.
+- Brand-impersonation triage using explainable local string-pattern signals (brand-like labels, subdomain placement, Punycode and mixed letters/digits); results are review cues only, not fraud verdicts or identity attribution.
 - Public IPv4/IPv6 intelligence: globally routable address validation, RDAP network allocation and entity context, registration events and reverse-DNS hostname lookup.
 - Passive web security posture review: one HTTPS HEAD response, selected security headers, visible cookie attributes, CORS and server banners. No redirects followed, no crawling, authentication, payloads or exploitation.
 - Direct cross-check links to VirusTotal and AbuseIPDB public IP reputation pages; those services may require accounts for expanded reports.
@@ -36,6 +37,10 @@ Before any future active assessment, obtain written permission from the system o
 This is an evidence-organizing and passive domain-intelligence aid, not an attribution engine. A registrar record may be privacy-redacted. DNS, RDAP and TLS metadata cannot prove who operates a website or that a crime occurred. Blockchain address tracing requires a public wallet address and chain-specific explorer data; Wave account records must be requested by authorized investigators from Wave.
 
 Case data and selected evidence metadata are not sent to this server. Locally selected video files are previewed in the browser and are not uploaded. Case records are stored in the current browser profile only. The activity timeline is a convenience log, not a certified or tamper-proof chain of custody. Export backups regularly and keep original receipts separately. Clearing browser data or changing devices may remove local records. Encrypted backups protect the exported JSON with a password-derived key. If the password is lost, the backup cannot be decrypted. The original evidence files are not included. The activity timeline is not a certified or tamper-proof chain of custody.
+
+## Run checks
+
+Run the focused unit tests with `python -m unittest discover -s tests -v`.
 
 ## Run locally
 
